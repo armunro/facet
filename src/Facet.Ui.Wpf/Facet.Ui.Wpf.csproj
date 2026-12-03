@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
 
     <!-- Package Metadata -->
-    <PackageId>ARMunro.Facet.Ui.Wpf</PackageId>
+    <PackaeId>ARMunro.Facet.Ui.Wpf</PackaeId>
     <Version>1.0.0</Version>
     <Authors>ARmunro</Authors>
     <Description>High-density dark slate WPF UI framework and controls library.</Description>
