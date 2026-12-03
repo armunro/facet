@@ -1,0 +1,284 @@
+﻿<UserControl x:Class="Facet.Ui.Wpf.Demo.Views.ButtonsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls;assembly=Facet.Ui.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,4">
+        <StackPanel>
+            <TextBlock Text="Buttons &amp; Actions" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Heading}" />
+            <TextBlock Text="Comprehensive button styles with primary/secondary vibrant accents and minimal padding"
+                       Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,2,0,8" />
+
+            <!-- Row 1: Primary & Secondary Styles -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Primary Buttons -->
+                <controls:FacetCard Grid.Column="0" Header="PRIMARY ACCENT (CYAN)" Subtitle="Primary user action buttons" ShowTopAccent="True" HighlightBrush="{StaticResource Facet.Wpf.Ui.Brush.Primary}" Margin="0,0,4,0">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Primary Button" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" Margin="0,0,6,6" />
+                            <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" Margin="0,0,6,6">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Plus}" Width="10" Height="10" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Create New" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="Disabled Primary" IsEnabled="False" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" Margin="0,0,6,6" />
+                        </WrapPanel>
+                        <TextBlock Text="Primary buttons draw maximum focus with subtle 2px corner radius and glowing hover states." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Muted}" />
+                    </StackPanel>
+                </controls:FacetCard>
+
+                <!-- Secondary Buttons -->
+                <controls:FacetCard Grid.Column="1" Header="SECONDARY ACCENT (VIOLET)" Subtitle="Secondary actions and badges" ShowTopAccent="True" HighlightBrush="{StaticResource Facet.Wpf.Ui.Brush.Secondary}" Margin="4,0,0,0">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Secondary Action" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Secondary}" Margin="0,0,6,6" />
+                            <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Secondary}" Margin="0,0,6,6">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Sparkles}" Width="10" Height="10" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="AI Enhance" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="Disabled Secondary" IsEnabled="False" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Secondary}" Margin="0,0,6,6" />
+                        </WrapPanel>
+                        <TextBlock Text="Secondary buttons use the vibrant violet accent for alternative workflows and high-level operations." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Muted}" />
+                    </StackPanel>
+                </controls:FacetCard>
+            </Grid>
+
+            <!-- Row 2: Surface, Outline & Ghost -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Surface Buttons -->
+                <controls:FacetCard Grid.Column="0" Header="SURFACE BUTTONS" Subtitle="Standard dark slate" Margin="0,0,4,0">
+                    <WrapPanel>
+                        <Button Content="Standard Surface" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" Margin="0,0,6,6" />
+                        <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Copy}" Width="10" Height="10" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Duplicate" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </controls:FacetCard>
+
+                <!-- Outline Buttons -->
+                <controls:FacetCard Grid.Column="1" Header="OUTLINE BUTTONS" Subtitle="Subtle bordered style" Margin="4,0,4,0">
+                    <WrapPanel>
+                        <Button Content="Outline Button" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" Margin="0,0,6,6" />
+                        <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Download}" Width="10" Height="10" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Export Data" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </controls:FacetCard>
+
+                <!-- Ghost Buttons -->
+                <controls:FacetCard Grid.Column="2" Header="GHOST / FLAT" Subtitle="Frameless navigation links" Margin="4,0,0,0">
+                    <WrapPanel>
+                        <Button Content="Ghost Button" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Ghost}" Margin="0,0,6,6" />
+                        <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Ghost}" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.ExternalLink}" Width="10" Height="10" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Muted}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Documentation" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </controls:FacetCard>
+            </Grid>
+
+            <!-- Row 3: Status Buttons & Icon Toolbars -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Status Buttons -->
+                <controls:FacetCard Grid.Column="0" Header="STATUS ACCENT BUTTONS" Subtitle="Success &amp; Danger actions" Margin="0,0,4,0">
+                    <WrapPanel>
+                        <Button Content="Confirm / Save" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Success}" Margin="0,0,6,6" />
+                        <Button Content="Delete / Terminate" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Danger}" Margin="0,0,6,6" />
+                        <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Danger}" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Trash}" Width="10" Height="10" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Purge Cache" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </controls:FacetCard>
+
+                <!-- Icon Toolbar Buttons -->
+                <controls:FacetCard Grid.Column="1" Header="ICON TOOLBAR BUTTONS" Subtitle="Compact 24-28px square buttons" Margin="4,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Input}" BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" BorderThickness="1" CornerRadius="2" Padding="2">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Search" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Search}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Filter" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Filter}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Refresh" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Refresh}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" />
+                                </Button>
+                                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="4,2" />
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Add New" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Plus}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Delete" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Trash}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantRose}" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" ToolTip="Settings" Margin="1,0">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Settings}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:FacetCard>
+            </Grid>
+
+            <!-- Row 4: Button Groups (Bootstrap Style) -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Horizontal Groups & Sizing -->
+                <controls:FacetCard Grid.Column="0" Header="BUTTON GROUPS (HORIZONTAL &amp; SIZES)" Subtitle="Bootstrap-style composite button groups" Margin="0,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Standard Surface Group:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Margin="0,0,0,8">
+                            <Button Content="Left" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            <Button Content="Middle" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            <Button Content="Right" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                        </controls:FacetButtonGroup>
+
+                        <TextBlock Text="Mixed Primary &amp; Outline Variants:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Margin="0,0,0,8">
+                            <Button Content="Previous" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" />
+                            <Button Content="1" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" />
+                            <Button Content="2" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" />
+                            <Button Content="3" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" />
+                            <Button Content="Next" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" />
+                        </controls:FacetButtonGroup>
+
+                        <TextBlock Text="Sizing Variants (Small, Default, Large):" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <WrapPanel>
+                            <controls:FacetButtonGroup Size="Small" Margin="0,0,8,6">
+                                <Button Content="Small 1" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                                <Button Content="Small 2" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            </controls:FacetButtonGroup>
+                            <controls:FacetButtonGroup Size="Default" Margin="0,0,8,6">
+                                <Button Content="Default 1" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                                <Button Content="Default 2" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            </controls:FacetButtonGroup>
+                            <controls:FacetButtonGroup Size="Large" Margin="0,0,0,6">
+                                <Button Content="Large 1" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                                <Button Content="Large 2" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            </controls:FacetButtonGroup>
+                        </WrapPanel>
+                    </StackPanel>
+                </controls:FacetCard>
+
+                <!-- Vertical Groups & Toggle / Radio Buttons -->
+                <controls:FacetCard Grid.Column="1" Header="VERTICAL, TOGGLE &amp; RADIO GROUPS" Subtitle="Vertical stacks and selectable states" Margin="4,0,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Vertical Button Group -->
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="Vertical Group:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:FacetButtonGroup Orientation="Vertical">
+                                <Button Content="Top Action" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                                <Button Content="Center Action" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                                <Button Content="Bottom Action" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" />
+                            </controls:FacetButtonGroup>
+                        </StackPanel>
+
+                        <!-- Toggle & Radio Groups -->
+                        <StackPanel Grid.Column="1">
+                            <!-- Toggle Button Group (Checkboxes) -->
+                            <TextBlock Text="Toggle Group (Multi-select / Checkbox):" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:FacetButtonGroup Margin="0,0,0,8">
+                                <ToggleButton Content="Bold" IsChecked="True" Style="{StaticResource Facet.Wpf.Ui.Style.ToggleButton.Button}" />
+                                <ToggleButton Content="Italic" IsChecked="False" Style="{StaticResource Facet.Wpf.Ui.Style.ToggleButton.Button}" />
+                                <ToggleButton Content="Underline" IsChecked="True" Style="{StaticResource Facet.Wpf.Ui.Style.ToggleButton.Button}" />
+                            </controls:FacetButtonGroup>
+
+                            <!-- Radio Button Group (Single-select) -->
+                            <TextBlock Text="Radio Group (Single-select):" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:FacetButtonGroup Margin="0,0,0,4">
+                                <RadioButton GroupName="DateRangeView" Content="Day" IsChecked="False" Style="{StaticResource Facet.Wpf.Ui.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Week" IsChecked="True" Style="{StaticResource Facet.Wpf.Ui.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Month" IsChecked="False" Style="{StaticResource Facet.Wpf.Ui.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Year" IsChecked="False" Style="{StaticResource Facet.Wpf.Ui.Style.RadioButton.Button}" />
+                            </controls:FacetButtonGroup>
+                        </StackPanel>
+                    </Grid>
+                </controls:FacetCard>
+            </Grid>
+
+            <!-- Row 5: Composite Button & Input Groups -->
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Search & Prepend/Append Groups -->
+                <controls:FacetCard Grid.Column="0" Header="INPUT GROUPS (PREPEND / APPEND)" Subtitle="Textboxes blended seamlessly with buttons" Margin="0,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Search Input with Action Button:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Margin="0,0,0,8">
+                            <TextBox Text="https://github.com/ARmunro" Width="200" />
+                            <Button Content="Connect" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" />
+                        </controls:FacetButtonGroup>
+
+                        <TextBlock Text="Quantity / Stepper Input Group:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Margin="0,0,0,4">
+                            <Button Content="-" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" Width="28" />
+                            <TextBox Text="100" TextAlignment="Center" Width="60" />
+                            <Button Content="+" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" Width="28" />
+                        </controls:FacetButtonGroup>
+                    </StackPanel>
+                </controls:FacetCard>
+
+                <!-- Sized Input Groups & SearchBox -->
+                <controls:FacetCard Grid.Column="1" Header="SIZED INPUT GROUPS &amp; SEARCHBOX" Subtitle="Small, default, and large composite inputs" Margin="4,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Small Input Group:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Size="Small" Margin="0,0,0,8">
+                            <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Surface}" Padding="6,2">
+                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Search}" Width="10" Height="10" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Secondary}" Stretch="Uniform" />
+                            </Button>
+                            <TextBox Text="Small query" Width="150" />
+                            <Button Content="Find" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}" />
+                        </controls:FacetButtonGroup>
+
+                        <TextBlock Text="Large SearchBox Input Group:" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:FacetButtonGroup Size="Large">
+                            <controls:FacetSearchBox Placeholder="Search components..." Width="200" />
+                            <Button Content="Search" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" />
+                        </controls:FacetButtonGroup>
+                    </StackPanel>
+                </controls:FacetCard>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,183 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Icons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ================================================================= -->
+    <!-- FACET UI COMBOBOX STYLE                                             -->
+    <!-- ================================================================= -->
+
+    <!-- ComboBox Item -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ComboBoxItem" TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Default}" />
+        <Setter Property="MinHeight" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Dense}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Facet.Wpf.Ui.Font.Weight.Medium}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ComboBoxItem}" />
+
+    <!-- ComboBox ToggleButton -->
+    <ControlTemplate x:Key="Vellum.Template.ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{StaticResource Facet.Wpf.Ui.CornerRadius.Default}"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                </Grid.ColumnDefinitions>
+                <Path x:Name="arrow"
+                      Grid.Column="1"
+                      Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.ChevronDown}"
+                      Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Secondary}"
+                      Width="10"
+                      Height="10"
+                      Stretch="Uniform"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.InputHover}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Hover}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Focus}" />
+                <Setter TargetName="arrow" Property="Data" Value="{StaticResource Facet.Wpf.Ui.Icon.Geometry.ChevronUp}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- Base ComboBox Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ComboBox" TargetType="{x:Type ComboBox}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Input}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBox}">
+                    <Grid>
+                        <!-- Toggle Button -->
+                        <ToggleButton x:Name="toggleButton"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                      ClickMode="Press"
+                                      Template="{StaticResource Vellum.Template.ComboBoxToggleButton}" />
+
+                        <!-- Selected Content -->
+                        <ContentPresenter x:Name="contentPresenter"
+                                          IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+
+                        <!-- Popup -->
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PopupAnimation="Slide"
+                               Focusable="False">
+                            <Border x:Name="dropDownBorder"
+                                    MinWidth="{Binding ActualWidth, ElementName=toggleButton}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Popup}"
+                                    BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}"
+                                    BorderThickness="{StaticResource Facet.Wpf.Ui.Thickness.Border}"
+                                    CornerRadius="{StaticResource Facet.Wpf.Ui.CornerRadius.Default}"
+                                    Padding="1"
+                                    Margin="0,2,0,4"
+                                    SnapsToDevicePixels="True">
+                                <ScrollViewer x:Name="DropDownScrollViewer" SnapsToDevicePixels="True">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"
+                                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="dropDownBorder" Property="MinHeight" Value="30" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="toggleButton" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Focus}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ComboBox}" />
+
+</ResourceDictionary>

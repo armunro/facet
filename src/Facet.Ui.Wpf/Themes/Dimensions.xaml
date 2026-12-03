@@ -1,0 +1,66 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================= -->
+    <!-- FACET UI DIMENSIONS & METRICS (High Density / Minimal Margins)      -->
+    <!-- ================================================================= -->
+
+    <!-- Corner Radiuses (Minimal: 0-3px) -->
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.None">0</CornerRadius>
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.Sharp">0</CornerRadius>
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.Minimal">1</CornerRadius>
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.Subtle">3</CornerRadius>
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.Default">2</CornerRadius>
+    <CornerRadius x:Key="Facet.Wpf.Ui.CornerRadius.Round">999</CornerRadius>
+
+    <!-- Standard Element Heights -->
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.Control.Dense">24</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.Control.Default">28</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.Control.Comfortable">32</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.Control.Large">36</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.Header">36</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.MenuItem">26</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.TableRow">26</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Height.TabItem">28</sys:Double>
+
+    <!-- Sidebar / Nav Widths -->
+    <sys:Double x:Key="Facet.Wpf.Ui.Width.Sidebar.Expanded">220</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Width.Sidebar.Compact">48</sys:Double>
+
+    <!-- High-Density Paddings (Minimal space waste) -->
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.None">0</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Dense">4,2</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Default">6,3</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Comfortable">8,4</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Input">6,3</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Button">8,3</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Button.Dense">4,2</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Card">8,8</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Card.Dense">6,6</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.MenuItem">8,3</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.TabItem">10,4</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.TableCell">6,3</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Padding.Header">8,4</Thickness>
+
+    <!-- High-Density Margins -->
+    <Thickness x:Key="Facet.Wpf.Ui.Margin.None">0</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Margin.Dense">2</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Margin.Default">4</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Margin.Section">6</Thickness>
+
+    <!-- Border Thicknesses -->
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.None">0</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.Border">1</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.FocusBorder">1.5</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.BottomIndicator">0,0,0,2</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.LeftIndicator">2,0,0,0</Thickness>
+    <Thickness x:Key="Facet.Wpf.Ui.Thickness.RightIndicator">0,0,2,0</Thickness>
+
+    <!-- Icon Sizes -->
+    <sys:Double x:Key="Facet.Wpf.Ui.Icon.Size.Small">12</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Icon.Size.Default">14</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Icon.Size.Medium">16</sys:Double>
+    <sys:Double x:Key="Facet.Wpf.Ui.Icon.Size.Large">20</sys:Double>
+
+</ResourceDictionary>

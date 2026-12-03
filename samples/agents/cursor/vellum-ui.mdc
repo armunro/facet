@@ -1,0 +1,31 @@
+---
+description: Rules and guidelines for creating and styling WPF interfaces with Vellum UI
+globs: **/*.xaml, **/*.xaml.cs, **/*.cs
+---
+
+# Vellum UI Component & Styling Rules
+
+When developing or editing WPF views with `ARmunro.VellumUI`:
+
+## Theme Initialization
+In `App.xaml`, ensure theme is loaded:
+```xml
+<ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml" />
+```
+
+## Control Guidelines
+- **Windows**: Use `VellumWindow` with `TitleBarContent` hosting `VellumTopMenu`.
+- **Navigation**: Use `VellumLeftNav` with `VellumNavSection` and `VellumNavItem`.
+- **Containers**: Use `VellumCard` (set `Header`, `ShowTopAccent`, `HighlightBrush`) and `VellumStatCard` for metrics.
+- **Inputs**: Use `VellumSearchBox`, `VellumNumericUpDown`, `VellumToggleSwitch`, `VellumDatePicker`, `VellumColorPicker`, and `VellumButtonGroup`.
+- **Telemetry & Tools**: Use `VellumLogViewer`, `VellumSparkline`, and `VellumCommandPalette`.
+- **Status/Badges**: Use `VellumBadge` (`BadgeType`) and `VellumStatusIndicator` (`Status`).
+
+## Resource Keys Reference
+- **Button Styles**: `Vellum.Style.Button.Primary`, `Vellum.Style.Button.Secondary`, `Vellum.Style.Button.Surface`, `Vellum.Style.Button.Outline`, `Vellum.Style.Button.Ghost`, `Vellum.Style.Button.Success`, `Vellum.Style.Button.Danger`, `Vellum.Style.Button.Icon`.
+- **Colors/Brushes**:
+  - Backgrounds: `Vellum.Brush.Background.Canvas` (`#090D16`), `Vellum.Brush.Background.Surface` (`#0F172A`), `Vellum.Brush.Background.Elevated` (`#1E293B`).
+  - Accents: `Vellum.Brush.Primary` (`#0EA5E9`), `Vellum.Brush.Secondary` (`#8B5CF6`).
+  - Status: `Vellum.Brush.Success`, `Vellum.Brush.Warning`, `Vellum.Brush.Danger`, `Vellum.Brush.Info`.
+  - Text: `Vellum.Brush.Text.Primary`, `Vellum.Brush.Text.Secondary`, `Vellum.Brush.Text.Muted`.
+- **Icon Geometries**: `Vellum.Icon.Geometry.[Dashboard|Table|Settings|Search|Layers|Terminal|Filter|Refresh|Copy|Check|User|Bell|Sliders|Palette|Calendar]`.

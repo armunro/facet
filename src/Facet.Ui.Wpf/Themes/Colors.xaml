@@ -1,0 +1,176 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================================================================= -->
+    <!-- FACET UI PALETTE: Dark Blue / Slate Theme with Vibrant Accents      -->
+    <!-- ================================================================= -->
+
+    <!-- Base Dark Gray / Neutral Colors -->
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Canvas">#0E0E10</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.App">#18181B</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Sidebar">#131315</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Header">#1C1C1F</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Surface">#27272A</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.SurfaceAlt">#1F1F22</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.SurfaceHover">#323236</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.SurfacePressed">#3F3F46</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Input">#121214</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.InputHover">#17171A</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.InputFocus">#1D1D21</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Popup">#222225</Color>
+    <Color x:Key="Facet.Wpf.Ui.Color.Background.Overlay">#8009090B</Color>
+
+    <!-- Primary Accent: Electric Cyan / Sky -->
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary">#0EA5E9</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary.Hover">#38BDF8</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary.Pressed">#0284C7</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary.Muted">#152F47</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary.Glow">#400EA5E9</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorPrimary.Foreground">#FFFFFF</Color>
+
+    <!-- Secondary Accent: Electric Violet / Purple -->
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary">#8B5CF6</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary.Hover">#A78BFA</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary.Pressed">#7C3AED</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary.Muted">#2B1B4A</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary.Glow">#408B5CF6</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSecondary.Foreground">#FFFFFF</Color>
+
+    <!-- Vibrant Accents -->
+    <Color x:Key="Facet.Wpf.Ui.ColorSuccess">#10B981</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSuccess.Hover">#34D399</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorSuccess.Muted">#13332A</Color>
+
+    <Color x:Key="Facet.Wpf.Ui.ColorWarning">#F59E0B</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorWarning.Hover">#FBBF24</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorWarning.Muted">#3D2E11</Color>
+
+    <Color x:Key="Facet.Wpf.Ui.ColorDanger">#F43F5E</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorDanger.Hover">#FB7185</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorDanger.Muted">#3B1724</Color>
+
+    <Color x:Key="Facet.Wpf.Ui.ColorInfo">#06B6D4</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorInfo.Hover">#22D3EE</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorInfo.Muted">#11313D</Color>
+
+    <!-- Borders -->
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.Default">#3A3A40</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.Subtle">#27272A</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.Hover">#52525B</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.Focus">#38BDF8</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.SecondaryFocus">#A78BFA</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorBorder.Divider">#2C2C30</Color>
+
+    <!-- Neutral Foregrounds -->
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.Primary">#E4E4E7</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.Secondary">#A1A1AA</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.Muted">#71717A</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.Disabled">#52525B</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.Inverse">#0C0C0E</Color>
+
+    <!-- General / Shared Color Aliases -->
+    <Color x:Key="BackgroundColor">#0F172A</Color>
+    <Color x:Key="SurfaceColor">#1E293B</Color>
+    <Color x:Key="PrimaryColor">#0EA5E9</Color>
+    <Color x:Key="ForegroundColor">#F8FAFC</Color>
+    <Color x:Key="SecondaryForegroundColor">#94A3B8</Color>
+    <Color x:Key="BorderColor">#334155</Color>
+
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantCyan">#38BDF8</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantGreen">#4ADE80</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantPurple">#C084FC</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantYellow">#FDE047</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantRose">#FB7185</Color>
+    <Color x:Key="Facet.Wpf.Ui.ColorForeground.VibrantOrange">#FB923C</Color>
+
+    <!-- ================================================================= -->
+    <!-- SOLID COLOR BRUSHES                                               -->
+    <!-- ================================================================= -->
+
+    <!-- Backgrounds -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Canvas" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Canvas}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.App" Color="{StaticResource Facet.Wpf.Ui.Color.Background.App}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Sidebar" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Sidebar}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Header" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Header}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Surface" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Surface}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.SurfaceAlt" Color="{StaticResource Facet.Wpf.Ui.Color.Background.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Facet.Ui.Wpf.Brush.Background.SurfaceHover" Color="{StaticResource Facet.Wpf.Ui.Color.Background.SurfaceHover}" />
+    <SolidColorBrush x:Key="Facet.Ui.Wpf.Brush.Background.SurfacePressed" Color="{StaticResource Facet.Wpf.Ui.Color.Background.SurfacePressed}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Elevated" Color="{StaticResource Facet.Wpf.Ui.Color.Background.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.ElevatedHover" Color="{StaticResource Facet.Wpf.Ui.Color.Background.SurfaceHover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Input" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Input}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.InputHover" Color="{StaticResource Facet.Wpf.Ui.Color.Background.InputHover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.InputFocus" Color="{StaticResource Facet.Wpf.Ui.Color.Background.InputFocus}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Popup" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Popup}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Background.Overlay" Color="{StaticResource Facet.Wpf.Ui.Color.Background.Overlay}" />
+
+    <!-- Primary -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary.Pressed" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary.Pressed}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary.Muted}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary.Glow" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary.Glow}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Primary.Foreground" Color="{StaticResource Facet.Wpf.Ui.ColorPrimary.Foreground}" />
+
+    <!-- Secondary -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary.Pressed" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary.Pressed}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary.Muted}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary.Glow" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary.Glow}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Secondary.Foreground" Color="{StaticResource Facet.Wpf.Ui.ColorSecondary.Foreground}" />
+
+    <!-- Status Accents -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Success" Color="{StaticResource Facet.Wpf.Ui.ColorSuccess}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Success.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorSuccess.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Success.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorSuccess.Muted}" />
+
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Warning" Color="{StaticResource Facet.Wpf.Ui.ColorWarning}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Warning.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorWarning.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Warning.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorWarning.Muted}" />
+
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Danger" Color="{StaticResource Facet.Wpf.Ui.ColorDanger}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Danger.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorDanger.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Danger.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorDanger.Muted}" />
+
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Info" Color="{StaticResource Facet.Wpf.Ui.ColorInfo}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Info.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorInfo.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Info.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorInfo.Muted}" />
+
+    <!-- Borders -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.Default" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.Default}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.Subtle" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.Subtle}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.Hover" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.Hover}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.Focus" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.Focus}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.SecondaryFocus" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.SecondaryFocus}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Border.Divider" Color="{StaticResource Facet.Wpf.Ui.ColorBorder.Divider}" />
+
+    <!-- Foregrounds -->
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.Primary" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.Primary}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.Secondary" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.Secondary}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.Muted" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.Muted}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.Disabled" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.Disabled}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.Inverse" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.Inverse}" />
+
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantCyan" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantCyan}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantGreen" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantGreen}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantPurple" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantPurple}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantYellow" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantYellow}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantRose" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantRose}" />
+    <SolidColorBrush x:Key="Facet.Wpf.Ui.Brush.Foreground.VibrantOrange" Color="{StaticResource Facet.Wpf.Ui.ColorForeground.VibrantOrange}" />
+
+    <!-- Shared Brushes -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}" />
+    <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="{StaticResource SecondaryForegroundColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+
+    <!-- Facet Theme Brush Aliases -->
+    <DynamicResourceExtension x:Key="Facet.Wpf.Ui.Brush.Text.Primary" ResourceKey="Facet.Wpf.Ui.Brush.Foreground.Primary" />
+    <DynamicResourceExtension x:Key="Facet.Wpf.Ui.Brush.Text.Secondary" ResourceKey="Facet.Wpf.Ui.Brush.Foreground.Secondary" />
+    <DynamicResourceExtension x:Key="Facet.Wpf.Ui.Brush.Text.Muted" ResourceKey="Facet.Wpf.Ui.Brush.Foreground.Muted" />
+    <DynamicResourceExtension x:Key="Facet.Wpf.Ui.Brush.Background.Card" ResourceKey="Facet.Wpf.Ui.Brush.Background.Surface" />
+
+</ResourceDictionary>

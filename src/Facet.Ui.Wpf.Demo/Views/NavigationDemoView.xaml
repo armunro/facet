@@ -1,0 +1,160 @@
+﻿<UserControl x:Class="Facet.Ui.Wpf.Demo.Views.NavigationDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls;assembly=Facet.Ui.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,4">
+        <StackPanel>
+            <TextBlock Text="Navigation &amp; Menus" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Heading}" />
+            <TextBlock Text="Top menu bars, left navigation drawers, and high-density tab controls for fast navigation"
+                       Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,2,0,8" />
+
+            <!-- Section 1: Top Menu Bar Showcase -->
+            <controls:FacetCard Header="TOP MENU NAVIGATION (VellumTopMenu)" Subtitle="Horizontal navigation with brand, dropdowns &amp; actions" ShowTopAccent="True" HighlightBrush="{StaticResource Facet.Wpf.Ui.Brush.Primary}" Margin="0,0,0,8">
+                <StackPanel>
+                    <!-- Embedded TopMenu Demo -->
+                    <Border Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" BorderThickness="1" Margin="0,0,0,8">
+                        <controls:FacetTopMenu>
+                            <controls:FacetTopMenu.BrandContent>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Layers}" Width="16" Height="16" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" />
+                                    <TextBlock Text="FACET STUDIO" FontWeight="Bold" FontSize="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </controls:FacetTopMenu.BrandContent>
+
+                            <!-- Top Menu Items -->
+                            <controls:FacetTopMenuItem Header="Dashboard" IconGeometry="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Dashboard}" IsActive="True" />
+                            <controls:FacetTopMenuItem Header="Projects" IconGeometry="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Folder}">
+                                <MenuItem Header="New Project" InputGestureText="Ctrl+N" />
+                                <MenuItem Header="Open Workspace..." InputGestureText="Ctrl+O" />
+                                <Separator Style="{StaticResource {x:Static MenuItem.SeparatorStyleKey}}" />
+                                <MenuItem Header="Export Solution" />
+                                <MenuItem Header="Project Settings" />
+                            </controls:FacetTopMenuItem>
+                            <controls:FacetTopMenuItem Header="Analytics" IconGeometry="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Table}">
+                                <MenuItem Header="Live Performance" />
+                                <MenuItem Header="Network Telemetry" />
+                                <MenuItem Header="Resource Allocation" />
+                            </controls:FacetTopMenuItem>
+                            <controls:FacetTopMenuItem Header="Tools" IconGeometry="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Code}">
+                                <MenuItem Header="Package Manager" />
+                                <MenuItem Header="Terminal Console" InputGestureText="Ctrl+`" />
+                                <MenuItem Header="Color Theme Inspector" />
+                            </controls:FacetTopMenuItem>
+
+                            <!-- Right Actions Area -->
+                            <controls:FacetTopMenu.ActionsContent>
+                                <controls:FacetSearchBox Placeholder="Quick find..." Width="150" Height="24" />
+                            </controls:FacetTopMenu.ActionsContent>
+
+                            <controls:FacetTopMenu.RightContent>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <controls:FacetBadge Content="v1.0" Variant="Primary" Margin="0,0,6,0" />
+                                    <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" Width="24" Height="24" ToolTip="Notifications">
+                                        <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Bell}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" Stretch="Uniform" />
+                                    </Button>
+                                    <Button Style="{StaticResource Facet.Wpf.Ui.Style.Button.Icon}" Width="24" Height="24" ToolTip="User Settings" Margin="4,0,0,0">
+                                        <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.User}" Width="12" Height="12" Fill="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" Stretch="Uniform" />
+                                    </Button>
+                                </StackPanel>
+                            </controls:FacetTopMenu.RightContent>
+                        </controls:FacetTopMenu>
+                    </Border>
+                    <TextBlock Text="Top menus include integrated brand logo, flyout submenus with keyboard shortcuts, search actions, and badge indicators." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Muted}" />
+                </StackPanel>
+            </controls:FacetCard>
+
+            <!-- Section 2: Left Nav & TabControl in a 2-column layout -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.4*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Navigation Component Showcase -->
+                <controls:FacetCard Grid.Column="0" Header="LEFT NAVIGATION DRAWER (VellumLeftNav)" Subtitle="Vertical sidebar with sections &amp; compact mode" Margin="0,0,4,0">
+                    <StackPanel>
+                        <Border Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" BorderThickness="1" MaxHeight="240">
+                            <controls:FacetLeftNav Width="Auto">
+                                <controls:FacetLeftNav.Header>
+                                    <Border Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Header}" Padding="8,6" BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" BorderThickness="0,0,0,1">
+                                        <TextBlock Text="NAVIGATION MENU" FontSize="{StaticResource Facet.Wpf.Ui.Font.Size.Micro}" FontWeight="Bold" Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Muted}" />
+                                    </Border>
+                                </controls:FacetLeftNav.Header>
+
+                                <controls:FacetNavSection Header="CORE SUITE" Margin="0,6,0,4" />
+                                <controls:FacetNavItem Header="Infrastructure" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Dashboard}" IsSelected="True" Badge="Live" BadgeVariant="Success" />
+                                <controls:FacetNavItem Header="Workloads" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Controls}" Badge="8" BadgeVariant="Primary" />
+
+                                <controls:FacetNavSection Header="DATA &amp; CODE" />
+                                <controls:FacetNavItem Header="Storage" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Folder}" IsExpanded="True">
+                                    <controls:FacetNavItem Header="Databases" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Table}" />
+                                    <controls:FacetNavItem Header="File Blobs" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.File}" />
+                                </controls:FacetNavItem>
+                                <controls:FacetNavItem Header="Configuration" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Settings}" />
+                            </controls:FacetLeftNav>
+                        </Border>
+                    </StackPanel>
+                </controls:FacetCard>
+
+                <!-- TabControl Showcase -->
+                <controls:FacetCard Grid.Column="1" Header="TAB PAGE CONTROL (VellumTabControl &amp; VellumTabPage)" Subtitle="Underline, Pill &amp; Card styles with icons, badges &amp; closable tabs" Margin="4,0,0,0">
+                    <StackPanel>
+                        <!-- Underline Style with Badges, Icons & Close Buttons -->
+                        <TextBlock Text="Underline Style (with icons, badges &amp; closable tabs):" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,4" />
+                        <controls:FacetTabControl MinHeight="140" ShowAddButton="True" Margin="0,0,0,8">
+                            <controls:FacetTabPage Header="Compute" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Dashboard}" BadgeText="48/50">
+                                <StackPanel Margin="0,6,0,0">
+                                    <TextBlock Text="Primary compute cluster is active with 48/50 nodes online." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,0,0,6" />
+                                    <UniformGrid Columns="2" Margin="0,0,0,6">
+                                        <Border Background="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" Padding="6,4" Margin="0,0,4,0">
+                                            <StackPanel>
+                                                <TextBlock Text="Egress Bandwidth" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" />
+                                                <TextBlock Text="1.84 Gbps" Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Background="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" Padding="6,4" Margin="4,0,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="CPU Average" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" />
+                                                <TextBlock Text="38.4%" Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantPurple}" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </Border>
+                                    </UniformGrid>
+                                    <Button Content="Configure Cluster" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Primary}" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </controls:FacetTabPage>
+
+                            <controls:FacetTabPage Header="Storage" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Folder}" IsClosable="True">
+                                <StackPanel Margin="0,6,0,0">
+                                    <TextBlock Text="Persistent SSD volume allocation: 1.2 TB / 2.0 TB used." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,0,0,6" />
+                                    <ProgressBar Value="60" Maximum="100" Margin="0,0,0,6" />
+                                    <Button Content="Expand Volume" Style="{StaticResource Facet.Wpf.Ui.Style.Button.Secondary}" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </controls:FacetTabPage>
+
+                            <controls:FacetTabPage Header="Security" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Check}" BadgeText="OK" IsClosable="True">
+                                <StackPanel Margin="0,6,0,0">
+                                    <TextBlock Text="All TLS 1.3 encryption keys valid. Zero vulnerability alerts." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,0,0,6" />
+                                    <controls:FacetBadge Content="SECURITY PASSED" Variant="Success" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </controls:FacetTabPage>
+                        </controls:FacetTabControl>
+
+                        <!-- Pill Tab Style Variant -->
+                        <TextBlock Text="Pill / Capsule Style (Facet.Wpf.Ui.Style.TabControl.Pill):" Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Caption}" Margin="0,0,0,4" />
+                        <controls:FacetTabControl TabStyle="Pill" SelectedIndex="0">
+                            <controls:FacetTabPage Header="Live Telemetry" Icon="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Table}">
+                                <TextBlock Text="Stream active: 24,190 events/sec processed across 6 partitions." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,4,0,0" />
+                            </controls:FacetTabPage>
+                            <controls:FacetTabPage Header="Log Traces" BadgeText="99+">
+                                <TextBlock Text="System journal: 0 critical errors, 3 warnings in the last 15 minutes." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,4,0,0" />
+                            </controls:FacetTabPage>
+                            <controls:FacetTabPage Header="Node Mesh">
+                                <TextBlock Text="Consensus protocol synchronized with 0 ms jitter." Style="{StaticResource Facet.Wpf.Ui.Style.TextBlock.Secondary}" Margin="0,4,0,0" />
+                            </controls:FacetTabPage>
+                        </controls:FacetTabControl>
+                    </StackPanel>
+                </controls:FacetCard>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

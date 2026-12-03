@@ -1,0 +1,237 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls"
+                    xmlns:converters="clr-namespace:Facet.Ui.Wpf.Converters">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Icons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Styles/Button.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Styles/TextBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Styles/CheckBox.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <converters:BoolToVisibilityConverter x:Key="BoolToVisConverter" />
+    <converters:LogLevelToBrushConverter x:Key="LogLevelToBrush" />
+    <converters:NullToVisibilityConverter x:Key="NullToVisConverter" Invert="True" />
+
+    <!-- Log Entry Item Template -->
+    <DataTemplate x:Key="Vellum.Template.LogViewer.Entry" DataType="{x:Type controls:FacetLogEntry}">
+        <Grid Margin="0,1" SnapsToDevicePixels="True">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <!-- Line Number -->
+                <ColumnDefinition Width="Auto" SharedSizeGroup="LineNumberCol" />
+                <!-- Timestamp -->
+                <ColumnDefinition Width="Auto" SharedSizeGroup="TimestampCol" />
+                <!-- Level -->
+                <ColumnDefinition Width="Auto" SharedSizeGroup="LevelCol" />
+                <!-- Source -->
+                <ColumnDefinition Width="Auto" SharedSizeGroup="SourceCol" />
+                <!-- Message -->
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Line Number -->
+            <TextBlock Grid.Column="0"
+                       Text="{Binding LineNumber, StringFormat='{}{0:D4}'}"
+                       Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Muted}"
+                       FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                       FontSize="11"
+                       Margin="0,0,8,0"
+                       VerticalAlignment="Top"
+                       Visibility="{Binding Path=ShowLineNumbers, RelativeSource={RelativeSource AncestorType=controls:FacetLogViewer}, Converter={StaticResource BoolToVisConverter}}" />
+
+            <!-- Timestamp -->
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Timestamp, StringFormat='HH:mm:ss.fff'}"
+                       Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Secondary}"
+                       FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                       FontSize="11"
+                       Margin="0,0,8,0"
+                       VerticalAlignment="Top"
+                       Visibility="{Binding Path=ShowTimestamp, RelativeSource={RelativeSource AncestorType=controls:FacetLogViewer}, Converter={StaticResource BoolToVisConverter}}" />
+
+            <!-- Level -->
+            <Border Grid.Column="2"
+                    BorderThickness="1"
+                    BorderBrush="{Binding Level, Converter={StaticResource LogLevelToBrush}}"
+                    Background="Transparent"
+                    CornerRadius="0"
+                    Padding="3,0"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Top"
+                    Visibility="{Binding Path=ShowLevel, RelativeSource={RelativeSource AncestorType=controls:FacetLogViewer}, Converter={StaticResource BoolToVisConverter}}">
+                <TextBlock Text="{Binding Level, StringFormat='{}{0}'}"
+                           Foreground="{Binding Level, Converter={StaticResource LogLevelToBrush}}"
+                           FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <!-- Source -->
+            <TextBlock Grid.Column="3"
+                       Text="{Binding Source, StringFormat='[{0}]'}"
+                       Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Muted}"
+                       FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                       FontSize="11"
+                       Margin="0,0,8,0"
+                       VerticalAlignment="Top"
+                       Visibility="{Binding Path=ShowSource, RelativeSource={RelativeSource AncestorType=controls:FacetLogViewer}, Converter={StaticResource BoolToVisConverter}}" />
+
+            <!-- Message -->
+            <TextBlock Grid.Column="4"
+                       Text="{Binding Message}"
+                       Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}"
+                       FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Top" />
+
+            <!-- Exception -->
+            <Border Grid.Row="1"
+                    Grid.Column="4"
+                    Background="{StaticResource Facet.Wpf.Ui.Brush.Background.SurfaceAlt}"
+                    BorderBrush="{StaticResource Facet.Wpf.Ui.Brush.Danger}"
+                    BorderThickness="1,0,0,0"
+                    Padding="6,4"
+                    Margin="0,2,0,2"
+                    Visibility="{Binding Exception, Converter={StaticResource NullToVisConverter}}">
+                <TextBlock Text="{Binding Exception}"
+                           Foreground="{StaticResource Facet.Wpf.Ui.Brush.Danger}"
+                           FontFamily="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}"
+                           FontSize="11"
+                           TextWrapping="Wrap" />
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- Base VellumLogViewer Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.LogViewer" TargetType="{x:Type controls:FacetLogViewer}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family.Mono}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:FacetLogViewer}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <!-- Toolbar -->
+                                <RowDefinition Height="Auto" />
+                                <!-- Log Items -->
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Toolbar -->
+                            <Border Grid.Row="0"
+                                    Background="{StaticResource Facet.Wpf.Ui.Brush.Background.Surface}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="6,4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Filter Box -->
+                                    <controls:FacetSearchBox Grid.Column="0"
+                                                             Text="{Binding FilterText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                             Placeholder="Filter logs (message, source, level)..."
+                                                             Height="24"
+                                                             HorizontalAlignment="Stretch"
+                                                             Margin="0,0,8,0" />
+
+                                    <!-- Actions Stack -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Auto-Scroll CheckBox -->
+                                        <CheckBox Content="Auto-Scroll"
+                                                  IsChecked="{Binding AutoScroll, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                  Foreground="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Secondary}"
+                                                  FontSize="11"
+                                                  Margin="0,0,8,0"
+                                                  VerticalAlignment="Center" />
+
+                                        <!-- Copy Button -->
+                                        <Button Command="{TemplateBinding CopyCommand}"
+                                                Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}"
+                                                Height="24"
+                                                Padding="6,0"
+                                                Margin="0,0,4,0"
+                                                ToolTip="Copy All to Clipboard">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Copy}"
+                                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                      Width="11" Height="11"
+                                                      Stretch="Uniform"
+                                                      Margin="0,0,4,0"
+                                                      VerticalAlignment="Center" />
+                                                <TextBlock Text="Copy" FontSize="11" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- Clear Button -->
+                                        <Button Command="{TemplateBinding ClearCommand}"
+                                                Style="{StaticResource Facet.Wpf.Ui.Style.Button.Outline}"
+                                                Height="24"
+                                                Padding="6,0"
+                                                ToolTip="Clear Console">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Trash}"
+                                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                      Width="11" Height="11"
+                                                      Stretch="Uniform"
+                                                      Margin="0,0,4,0"
+                                                      VerticalAlignment="Center" />
+                                                <TextBlock Text="Clear" FontSize="11" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Log List Items -->
+                            <ScrollViewer x:Name="PART_ScrollViewer"
+                                          Grid.Row="1"
+                                          Background="Transparent"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Auto"
+                                          Padding="8,6"
+                                          Grid.IsSharedSizeScope="True">
+                                <ItemsControl x:Name="PART_ListView"
+                                              ItemsSource="{Binding FilteredItemsSource, RelativeSource={RelativeSource TemplatedParent}}"
+                                              ItemTemplate="{StaticResource Vellum.Template.LogViewer.Entry}"
+                                              VirtualizingStackPanel.IsVirtualizing="True"
+                                              VirtualizingStackPanel.VirtualizationMode="Recycling">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:FacetLogViewer}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.LogViewer}" />
+
+</ResourceDictionary>

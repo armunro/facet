@@ -1,0 +1,24 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Base Sparkline Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.Sparkline" TargetType="{x:Type controls:FacetSparkline}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Stroke" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+        <Setter Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+        <Setter Property="LastPointBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="HighlightLastPoint" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:FacetSparkline}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.Sparkline}" />
+
+</ResourceDictionary>

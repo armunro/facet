@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Facet.Ui.Wpf", "src\Facet.Ui.Wpf\Facet.Ui.Wpf.csproj", "{CAB95065-650D-446B-B780-B203A51BB75F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Facet.Ui.Wpf.Demo", "src\Facet.Ui.Wpf.Demo\Facet.Ui.Wpf.Demo.csproj", "{BA3E82A0-B850-4211-8746-C8EB539BA416}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Facet.Ui.Wpf.Tests", "tests\Facet.Ui.Wpf.Tests\Facet.Ui.Wpf.Tests.csproj", "{E638679A-D6CC-466E-9D02-C843672C9D2B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CAB95065-650D-446B-B780-B203A51BB75F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAB95065-650D-446B-B780-B203A51BB75F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAB95065-650D-446B-B780-B203A51BB75F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAB95065-650D-446B-B780-B203A51BB75F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA3E82A0-B850-4211-8746-C8EB539BA416}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA3E82A0-B850-4211-8746-C8EB539BA416}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA3E82A0-B850-4211-8746-C8EB539BA416}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA3E82A0-B850-4211-8746-C8EB539BA416}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E638679A-D6CC-466E-9D02-C843672C9D2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E638679A-D6CC-466E-9D02-C843672C9D2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E638679A-D6CC-466E-9D02-C843672C9D2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E638679A-D6CC-466E-9D02-C843672C9D2B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

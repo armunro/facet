@@ -1,0 +1,162 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Icons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ================================================================= -->
+    <!-- FACET UI CHECKBOX & RADIOBUTTON STYLES                             -->
+    <!-- ================================================================= -->
+
+    <!-- CheckBox Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.CheckBox" TargetType="{x:Type CheckBox}">
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Input}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="6,0,0,0" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type CheckBox}">
+                    <Grid VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Box -->
+                        <Border x:Name="box"
+                                Grid.Column="0"
+                                Width="16"
+                                Height="16"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{StaticResource Facet.Wpf.Ui.CornerRadius.Default}"
+                                VerticalAlignment="Center">
+                            <Path x:Name="checkMark"
+                                  Data="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Check}"
+                                  Fill="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}"
+                                  Width="10"
+                                  Height="10"
+                                  Stretch="Uniform"
+                                  Visibility="Collapsed" />
+                        </Border>
+
+                        <!-- Content -->
+                        <ContentPresenter Grid.Column="1"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="checkMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter TargetName="checkMark" Property="Data" Value="{StaticResource Facet.Wpf.Ui.Icon.Geometry.Minus}" />
+                            <Setter TargetName="checkMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.CheckBox}" />
+
+    <!-- RadioButton Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.RadioButton" TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Input}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="6,0,0,0" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Grid VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Outer Circle / Rounded Border -->
+                        <Border x:Name="outer"
+                                Grid.Column="0"
+                                Width="16"
+                                Height="16"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                VerticalAlignment="Center">
+                            <!-- Inner Dot -->
+                            <Ellipse x:Name="dot"
+                                     Width="8"
+                                     Height="8"
+                                     Fill="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}"
+                                     Visibility="Collapsed" />
+                        </Border>
+
+                        <!-- Content -->
+                        <ContentPresenter Grid.Column="1"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="dot" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Canvas}" />
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.RadioButton}" />
+
+</ResourceDictionary>

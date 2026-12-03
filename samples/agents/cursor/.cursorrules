@@ -1,0 +1,42 @@
+# Vellum UI Cursor Rules
+
+You are assisting with a C# WPF application utilizing ARmunro.VellumUI.
+
+## Framework Rules:
+- Theme Resource: Must be merged into App.xaml from "pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml".
+- Custom Controls Namespace: xmlns:vellum="clr-namespace:VellumUI.Controls;assembly=VellumUI".
+- Always apply high-density dark UI conventions (0-1px border radius, compact padding, dark slate backgrounds).
+- Standard Canvas: StaticResource Vellum.Brush.Background.Canvas (#090D16).
+- Standard Surface: StaticResource Vellum.Brush.Background.Surface (#0F172A).
+- Standard Elevated: StaticResource Vellum.Brush.Background.Elevated (#1E293B).
+
+## Control Mapping:
+- Main Window -> vellum:VellumWindow (with TitleBarContent -> vellum:VellumTopMenu)
+- Left Navigation -> vellum:VellumLeftNav, vellum:VellumNavSection, vellum:VellumNavItem
+- Content Card -> vellum:VellumCard (Header, ShowTopAccent, HighlightBrush)
+- KPI Metric -> vellum:VellumStatCard (Header, Value, SubText, Trend, Icon, HighlightBrush)
+- Notice / Alert -> vellum:VellumCallout (Title, Message, AccentBrush)
+- Search Input -> vellum:VellumSearchBox (Text, Placeholder)
+- Numeric Input -> vellum:VellumNumericUpDown (Value, Minimum, Maximum, SmallChange, Unit, DecimalPlaces)
+- Toggle -> vellum:VellumToggleSwitch (IsChecked, OnText, OffText)
+- Color Picker -> vellum:VellumColorPicker (SelectedColor)
+- Date Picker -> vellum:VellumDatePicker (SelectedDate)
+- Multi Button -> vellum:VellumButtonGroup
+- Sparkline -> vellum:VellumSparkline (Values, Type="Line|Area|Bar", Stroke, Fill)
+- Log Viewer -> vellum:VellumLogViewer (ItemsSource, AutoScroll, MinLevel, FilterText)
+- Command Palette -> vellum:VellumCommandPalette (IsOpen, Commands, SearchText, SelectedItem)
+- Status Badge -> vellum:VellumBadge (Text, BadgeType="Primary|Secondary|Success|Warning|Danger|Info|Muted|Outline")
+- Presence Indicator -> vellum:VellumStatusIndicator (Status="Online|Offline|Busy|Away|Warning")
+
+## Button Styles:
+- Vellum.Style.Button.Primary
+- Vellum.Style.Button.Secondary
+- Vellum.Style.Button.Surface
+- Vellum.Style.Button.Outline
+- Vellum.Style.Button.Ghost
+- Vellum.Style.Button.Success
+- Vellum.Style.Button.Danger
+- Vellum.Style.Button.Icon
+
+## Icon Geometries:
+- StaticResource Vellum.Icon.Geometry.[Dashboard|Table|Settings|Search|Layers|Terminal|Filter|Refresh|Copy|Check|User|Bell|Sliders|Palette|Calendar]

@@ -1,0 +1,96 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Icons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ================================================================= -->
+    <!-- FACET UI STATUS INDICATOR & ICON STYLES                             -->
+    <!-- ================================================================= -->
+
+    <!-- FacetIcon Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.Icon" TargetType="{x:Type controls:FacetIcon}">
+        <Setter Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="Size" Value="{StaticResource Facet.Wpf.Ui.Icon.Size.Default}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:FacetIcon}">
+                    <Path Data="{TemplateBinding Data}"
+                          Fill="{TemplateBinding Fill}"
+                          Width="{TemplateBinding Size}"
+                          Height="{TemplateBinding Size}"
+                          Stretch="Uniform"
+                          SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:FacetIcon}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.Icon}" />
+
+    <!-- FacetStatusIndicator Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.StatusIndicator" TargetType="{x:Type controls:FacetStatusIndicator}">
+        <Setter Property="Size" Value="8" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:FacetStatusIndicator}">
+                    <Grid Width="{TemplateBinding Size}" Height="{TemplateBinding Size}">
+                        <!-- Pulsing Glow (Optional) -->
+                        <Ellipse x:Name="glow"
+                                 Width="{TemplateBinding Size}"
+                                 Height="{TemplateBinding Size}"
+                                 Fill="{StaticResource Facet.Wpf.Ui.Brush.Success}"
+                                 Opacity="0.4"
+                                 Visibility="Collapsed" />
+
+                        <!-- Core Indicator Dot -->
+                        <Ellipse x:Name="dot"
+                                 Width="{TemplateBinding Size}"
+                                 Height="{TemplateBinding Size}"
+                                 Fill="{StaticResource Facet.Wpf.Ui.Brush.Success}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- Status Variants -->
+                        <Trigger Property="Status" Value="Online">
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Success}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Success}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Offline">
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Busy">
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Danger}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Danger}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Away">
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Warning}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Warning}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Warning">
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Warning}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Facet.Wpf.Ui.Brush.Warning}" />
+                        </Trigger>
+                        <Trigger Property="Status" Value="Custom">
+                            <Setter TargetName="dot" Property="Fill" Value="{Binding CustomBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{Binding CustomBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                        <Trigger Property="IsPulsing" Value="True">
+                            <Setter TargetName="glow" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:FacetStatusIndicator}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.StatusIndicator}" />
+
+</ResourceDictionary>

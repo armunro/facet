@@ -1,0 +1,405 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Facet.Ui.Wpf.Controls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Dimensions.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Facet.Ui.Wpf;component/Themes/Icons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ================================================================= -->
+    <!-- FACET UI BUTTON GROUP STYLES (Bootstrap-Style Composite Buttons)  -->
+    <!-- ================================================================= -->
+
+    <!-- Base Button Group Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ButtonGroup" TargetType="{x:Type controls:FacetButtonGroup}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="CornerRadius" Value="{StaticResource Facet.Wpf.Ui.CornerRadius.Default}" />
+        <Setter Property="Size" Value="Default" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <controls:FacetButtonGroupPanel Orientation="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type controls:FacetButtonGroup}}}" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:FacetButtonGroup}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:FacetButtonGroup}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ButtonGroup}" />
+
+    <!-- Vertical Button Group Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ButtonGroup.Vertical" TargetType="{x:Type controls:FacetButtonGroup}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ButtonGroup}">
+        <Setter Property="Orientation" Value="Vertical" />
+    </Style>
+
+    <!-- Small / Dense Button Group Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ButtonGroup.Small" TargetType="{x:Type controls:FacetButtonGroup}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ButtonGroup}">
+        <Setter Property="Size" Value="Small" />
+    </Style>
+
+    <!-- Large Button Group Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ButtonGroup.Large" TargetType="{x:Type controls:FacetButtonGroup}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ButtonGroup}">
+        <Setter Property="Size" Value="Large" />
+    </Style>
+
+    <!-- ================================================================= -->
+    <!-- TOGGLE BUTTON STYLES FOR BUTTON GROUPS (Checkbox-like Buttons)    -->
+    <!-- ================================================================= -->
+
+    <!-- ToggleButton Surface (Default) -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ToggleButton.Surface" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.App}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Facet.Wpf.Ui.Style.ToggleButton.Button" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.ToggleButton.Surface}" />
+
+    <!-- ToggleButton Primary -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ToggleButton.Primary" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="FontWeight" Value="{StaticResource Facet.Wpf.Ui.Font.Weight.Medium}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Pressed}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ToggleButton Outline -->
+    <Style x:Key="Facet.Wpf.Ui.Style.ToggleButton.Outline" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================================= -->
+    <!-- RADIO BUTTON STYLES FOR BUTTON GROUPS (Radio-like Buttons)         -->
+    <!-- ================================================================= -->
+
+    <!-- RadioButton Surface (Default) -->
+    <Style x:Key="Facet.Wpf.Ui.Style.RadioButton.Surface" TargetType="{x:Type RadioButton}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.App}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Facet.Wpf.Ui.Style.RadioButton.Button" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.RadioButton.Surface}" />
+
+    <!-- RadioButton Primary -->
+    <Style x:Key="Facet.Wpf.Ui.Style.RadioButton.Primary" TargetType="{x:Type RadioButton}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="FontWeight" Value="{StaticResource Facet.Wpf.Ui.Font.Weight.Medium}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Pressed}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Ui.Wpf.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- RadioButton Outline -->
+    <Style x:Key="Facet.Wpf.Ui.Style.RadioButton.Outline" TargetType="{x:Type RadioButton}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Facet.Wpf.Ui.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Facet.Wpf.Ui.Padding.Button}" />
+        <Setter Property="Height" Value="{StaticResource Facet.Wpf.Ui.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{Binding Path=(controls:FacetButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.VibrantCyan}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Primary.Foreground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Facet.Wpf.Ui.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
