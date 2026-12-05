@@ -11,7 +11,7 @@
     <Version>1.0.0</Version>
     <Authors>ARmunro</Authors>
     <Description>Icon and branding generation tools for the Facet .NET suite.</Description>
-    <PackageTags>facet;branding;icons;ico;svg;imagesharp</PackageTags>
+    <PackageTags>facet;branding;icons;ico;svg;skiasharp</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/ARmunro/facet</RepositoryUrl>
@@ -27,8 +27,6 @@
 
   <ItemGroup>
     <PackageReference Include="Svg.Skia" Version="2.0.0.1" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
-    <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
   </ItemGroup>
 
 </Project>
