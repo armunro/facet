@@ -1,6 +1,6 @@
 namespace Facet.Connect.Office365.Models;
 
-public record MailFolderDto(
+public record EmailFolder(
     string Id,
     string DisplayName,
     int? TotalItemCount = 0,

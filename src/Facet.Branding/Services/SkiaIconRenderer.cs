@@ -1,15 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
+using Facet.Branding.Models;
 using SkiaSharp;
 using Svg.Skia;
 
-namespace Facet.Branding;
+namespace Facet.Branding.Services;
 
 public class SkiaIconRenderer : IIconRenderer
 {

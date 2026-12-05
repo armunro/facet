@@ -14,7 +14,7 @@ public class ModelsTests
         var categories = new List<string> { "Work", "Urgent" };
         var matchingRules = new List<string> { "Rule1" };
 
-        var email = new EmailDto(
+        var email = new EmailMessage(
             Id: "msg-123",
             From: "John Doe",
             FromAddress: "john@example.com",
@@ -46,7 +46,7 @@ public class ModelsTests
     [Fact]
     public void MailFolderDto_DefaultValues_AreCorrect()
     {
-        var folder = new MailFolderDto(
+        var folder = new EmailFolder(
             Id: "folder-1",
             DisplayName: "Inbox"
         );

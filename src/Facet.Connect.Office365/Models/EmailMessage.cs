@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Facet.Connect.Office365.Models;
 
-public record EmailDto(
+public record EmailMessage(
     string Id,
     string From,
     string FromAddress,

@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
 
-namespace Facet.Branding;
+namespace Facet.Branding.Services;
 
 public static class IcoEncoder
 {

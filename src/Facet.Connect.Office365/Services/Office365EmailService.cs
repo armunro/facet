@@ -94,12 +94,12 @@ public class Office365EmailService : IOffice365EmailService
         return _graphClient;
     }
 
-    public async Task<IEnumerable<MailFolderDto>> GetMailFoldersAsync()
+    public async Task<IEnumerable<EmailFolder>> GetMailFoldersAsync()
     {
         try
         {
             var client = await GetClientAsync();
-            var allFolders = new List<MailFolderDto>();
+            var allFolders = new List<EmailFolder>();
 
             var topLevelFolders = await client.Me.MailFolders.GetAsync(config =>
             {
@@ -118,15 +118,15 @@ public class Office365EmailService : IOffice365EmailService
         }
         catch
         {
-            return Enumerable.Empty<MailFolderDto>();
+            return Enumerable.Empty<EmailFolder>();
         }
     }
 
-    private async Task ProcessFolderAsync(GraphServiceClient client, MailFolder folder, List<MailFolderDto> allFolders)
+    private async Task ProcessFolderAsync(GraphServiceClient client, MailFolder folder, List<EmailFolder> allFolders)
     {
         if (allFolders.Any(f => f.Id == folder.Id)) return;
 
-        allFolders.Add(new MailFolderDto(
+        allFolders.Add(new EmailFolder(
             folder.Id ?? "",
             folder.DisplayName ?? "Unknown",
             folder.TotalItemCount,
@@ -152,7 +152,7 @@ public class Office365EmailService : IOffice365EmailService
         }
     }
 
-    public async Task<IEnumerable<EmailDto>> GetEmailsAsync(string folderId = "inbox", int top = 50)
+    public async Task<IEnumerable<EmailMessage>> GetEmailsAsync(string folderId = "inbox", int top = 50)
     {
         try
         {
@@ -165,7 +165,7 @@ public class Office365EmailService : IOffice365EmailService
                     config.QueryParameters.Orderby = new[] { "receivedDateTime desc" };
                 });
 
-            return messages?.Value?.Select(m => new EmailDto(
+            return messages?.Value?.Select(m => new EmailMessage(
                 m.Id ?? "",
                 m.From?.EmailAddress?.Name ?? m.From?.EmailAddress?.Address ?? "Unknown",
                 m.From?.EmailAddress?.Address ?? "",
@@ -178,20 +178,20 @@ public class Office365EmailService : IOffice365EmailService
                 m.IsRead ?? false,
                 m.Flag?.FlagStatus == FollowupFlagStatus.Flagged,
                 m.Categories?.ToList()
-            )) ?? Enumerable.Empty<EmailDto>();
+            )) ?? Enumerable.Empty<EmailMessage>();
         }
         catch
         {
-            return Enumerable.Empty<EmailDto>();
+            return Enumerable.Empty<EmailMessage>();
         }
     }
 
-    public async Task<IEnumerable<EmailDto>> GetUnreadEmailsAsync(string folderId)
+    public async Task<IEnumerable<EmailMessage>> GetUnreadEmailsAsync(string folderId)
     {
         try
         {
             var client = await GetClientAsync();
-            var allMessages = new List<EmailDto>();
+            var allMessages = new List<EmailMessage>();
 
             var messagesResponse = await client.Me.MailFolders[folderId].Messages
                 .GetAsync(config =>
@@ -207,7 +207,7 @@ public class Office365EmailService : IOffice365EmailService
             {
                 foreach (var m in currentResponse.Value)
                 {
-                    allMessages.Add(new EmailDto(
+                    allMessages.Add(new EmailMessage(
                         m.Id ?? "",
                         m.From?.EmailAddress?.Name ?? m.From?.EmailAddress?.Address ?? "Unknown",
                         m.From?.EmailAddress?.Address ?? "",
@@ -235,11 +235,11 @@ public class Office365EmailService : IOffice365EmailService
         }
         catch
         {
-            return Enumerable.Empty<EmailDto>();
+            return Enumerable.Empty<EmailMessage>();
         }
     }
 
-    public async Task<EmailDto?> GetEmailAsync(string messageId)
+    public async Task<EmailMessage?> GetEmailAsync(string messageId)
     {
         try
         {
@@ -252,7 +252,7 @@ public class Office365EmailService : IOffice365EmailService
 
             if (m == null) return null;
 
-            return new EmailDto(
+            return new EmailMessage(
                 m.Id ?? "",
                 m.From?.EmailAddress?.Name ?? m.From?.EmailAddress?.Address ?? "Unknown",
                 m.From?.EmailAddress?.Address ?? "",

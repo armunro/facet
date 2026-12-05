@@ -1,6 +1,8 @@
 ﻿using System;
 using System.IO;
 using Facet.Branding;
+using Facet.Branding.Models;
+using Facet.Branding.Services;
 using SkiaSharp;
 using Svg.Skia;
 using Xunit;

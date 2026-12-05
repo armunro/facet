@@ -1,4 +1,4 @@
-﻿namespace Facet.Branding;
+﻿namespace Facet.Branding.Models;
 
 public class IconDefinition : IIconDefinition
 {

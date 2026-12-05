@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Windows.Media.Imaging;
+﻿using System.Windows.Media.Imaging;
+using Facet.Branding.Models;
 using SkiaSharp;
 
-namespace Facet.Branding;
+namespace Facet.Branding.Services;
 
 public interface IIconRenderer
 {

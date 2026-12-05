@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
 using System.Windows.Media.Imaging;
+using Facet.Branding.Models;
 using SkiaSharp;
 
-namespace Facet.Branding;
+namespace Facet.Branding.Services;
 
 public class IconGenerator
 {
