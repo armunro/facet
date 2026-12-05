@@ -5,7 +5,25 @@
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Package Metadata -->
+    <PackageId>ARMunro.Facet.Branding</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>ARmunro</Authors>
+    <Description>Icon and branding generation tools for the Facet .NET suite.</Description>
+    <PackageTags>facet;branding;icons;ico;svg;imagesharp</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/ARmunro/facet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Svg.Skia" Version="2.0.0.1" />
