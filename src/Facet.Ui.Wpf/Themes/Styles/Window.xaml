@@ -194,4 +194,34 @@
 
     <Style TargetType="{x:Type controls:FacetWindow}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.VellumWindow}" />
 
+    <!-- Standard Window Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.Window" TargetType="{x:Type Window}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.App}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+    </Style>
+
+    <Style TargetType="{x:Type Window}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.Window}" />
+
+    <!-- Standard UserControl Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.UserControl" TargetType="{x:Type UserControl}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.App}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+    </Style>
+
+    <Style TargetType="{x:Type UserControl}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.UserControl}" />
+
+    <!-- Standard Page Style -->
+    <Style x:Key="Facet.Wpf.Ui.Style.Page" TargetType="{x:Type Page}">
+        <Setter Property="Background" Value="{StaticResource Facet.Wpf.Ui.Brush.Background.App}" />
+        <Setter Property="Foreground" Value="{StaticResource Facet.Wpf.Ui.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Facet.Wpf.Ui.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Facet.Wpf.Ui.Font.Size.Body}" />
+    </Style>
+
+    <Style TargetType="{x:Type Page}" BasedOn="{StaticResource Facet.Wpf.Ui.Style.Page}" />
+
 </ResourceDictionary>

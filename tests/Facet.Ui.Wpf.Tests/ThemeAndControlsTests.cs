@@ -1837,6 +1837,78 @@ namespace VellumUi.Tests
             });
         }
 
+        [Fact]
+        public void Test_SystemColorsOverrides_LoadedFromColorsXaml()
+        {
+            RunInSta(() =>
+            {
+                var dict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/Facet.Ui.Wpf;component/Themes/Colors.xaml", UriKind.Absolute)
+                };
+
+                Assert.True(dict.Contains(SystemColors.WindowBrushKey));
+                Assert.True(dict.Contains(SystemColors.WindowTextBrushKey));
+                Assert.True(dict.Contains(SystemColors.ControlBrushKey));
+                Assert.True(dict.Contains(SystemColors.ControlTextBrushKey));
+                Assert.True(dict.Contains(SystemColors.HighlightBrushKey));
+                Assert.True(dict.Contains(SystemColors.HighlightTextBrushKey));
+                Assert.True(dict.Contains(SystemColors.MenuBrushKey));
+                Assert.True(dict.Contains(SystemColors.MenuTextBrushKey));
+                Assert.True(dict.Contains(SystemColors.MenuBarBrushKey));
+
+                var windowBrush = dict[SystemColors.WindowBrushKey] as SolidColorBrush;
+                Assert.NotNull(windowBrush);
+                Assert.Equal(0x18, windowBrush.Color.R);
+                Assert.Equal(0x18, windowBrush.Color.G);
+                Assert.Equal(0x1B, windowBrush.Color.B);
+
+                var windowTextBrush = dict[SystemColors.WindowTextBrushKey] as SolidColorBrush;
+                Assert.NotNull(windowTextBrush);
+                Assert.Equal(0xE4, windowTextBrush.Color.R);
+                Assert.Equal(0xE4, windowTextBrush.Color.G);
+                Assert.Equal(0xE7, windowTextBrush.Color.B);
+            });
+        }
+
+        [Fact]
+        public void Test_ContainerStyles_Window_UserControl_Page()
+        {
+            RunInSta(() =>
+            {
+                var windowStyle = Application.Current.TryFindResource("Facet.Wpf.Ui.Style.Window") as Style;
+                Assert.NotNull(windowStyle);
+                Assert.Equal(typeof(Window), windowStyle.TargetType);
+
+                var userControlStyle = Application.Current.TryFindResource("Facet.Wpf.Ui.Style.UserControl") as Style;
+                Assert.NotNull(userControlStyle);
+                Assert.Equal(typeof(UserControl), userControlStyle.TargetType);
+
+                var pageStyle = Application.Current.TryFindResource("Facet.Wpf.Ui.Style.Page") as Style;
+                Assert.NotNull(pageStyle);
+                Assert.Equal(typeof(Page), pageStyle.TargetType);
+
+                // Verify implicit styles apply to default instances
+                var uc = new UserControl();
+                Assert.NotNull(uc.Style);
+                Assert.NotNull(uc.Background);
+                var ucBg = uc.Background as SolidColorBrush;
+                Assert.NotNull(ucBg);
+                Assert.Equal(0x18, ucBg.Color.R);
+                Assert.Equal(0x18, ucBg.Color.G);
+                Assert.Equal(0x1B, ucBg.Color.B);
+
+                var page = new Page();
+                Assert.NotNull(page.Style);
+                Assert.NotNull(page.Background);
+                var pageBg = page.Background as SolidColorBrush;
+                Assert.NotNull(pageBg);
+                Assert.Equal(0x18, pageBg.Color.R);
+                Assert.Equal(0x18, pageBg.Color.G);
+                Assert.Equal(0x1B, pageBg.Color.B);
+            });
+        }
+
         private class RelayCommandTest : System.Windows.Input.ICommand
         {
             private readonly Action<object?> _execute;
