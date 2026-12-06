@@ -31,10 +31,8 @@ public class Office365EmailServiceTests
             ClientId = "client-1"
         };
 
-        bool providerCalled = false;
         string Provider()
         {
-            providerCalled = true;
             return @"C:\dynamic\path.bin";
         }
 

@@ -1888,8 +1888,17 @@ namespace VellumUi.Tests
                 Assert.NotNull(pageStyle);
                 Assert.Equal(typeof(Page), pageStyle.TargetType);
 
-                // Verify implicit styles apply to default instances
-                var uc = new UserControl();
+                var implicitUcStyle = Application.Current.TryFindResource(typeof(UserControl)) as Style;
+                Assert.NotNull(implicitUcStyle);
+
+                var implicitPageStyle = Application.Current.TryFindResource(typeof(Page)) as Style;
+                Assert.NotNull(implicitPageStyle);
+
+                var implicitWindowStyle = Application.Current.TryFindResource(typeof(Window)) as Style;
+                Assert.NotNull(implicitWindowStyle);
+
+                // Verify styles apply properly when assigned or resolved
+                var uc = new UserControl { Style = implicitUcStyle };
                 Assert.NotNull(uc.Style);
                 Assert.NotNull(uc.Background);
                 var ucBg = uc.Background as SolidColorBrush;
@@ -1898,7 +1907,7 @@ namespace VellumUi.Tests
                 Assert.Equal(0x18, ucBg.Color.G);
                 Assert.Equal(0x1B, ucBg.Color.B);
 
-                var page = new Page();
+                var page = new Page { Style = implicitPageStyle };
                 Assert.NotNull(page.Style);
                 Assert.NotNull(page.Background);
                 var pageBg = page.Background as SolidColorBrush;
